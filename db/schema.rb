@@ -10,8 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_18_104351) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_18_150141) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
 
   create_table "posts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -23,11 +24,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_104351) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "user_email_auth_keys", id: :uuid, default: nil, force: :cascade do |t|
+    t.datetime "deadline", null: false
+    t.datetime "email_last_sent", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.string "key", null: false
+  end
+
+  create_table "user_verification_keys", id: :uuid, default: nil, force: :cascade do |t|
+    t.datetime "email_last_sent", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.string "key", null: false
+    t.datetime "requested_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+  end
+
+  create_table "user_webauthn_keys", primary_key: ["user_id", "webauthn_id"], force: :cascade do |t|
+    t.datetime "last_use", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.string "public_key", null: false
+    t.integer "sign_count", null: false
+    t.uuid "user_id", null: false
+    t.string "webauthn_id", null: false
+    t.index ["user_id"], name: "index_user_webauthn_keys_on_user_id"
+  end
+
+  create_table "user_webauthn_user_ids", id: :uuid, default: nil, force: :cascade do |t|
+    t.string "webauthn_id", null: false
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.citext "email", null: false
     t.string "name"
+    t.integer "status", default: 1, null: false
     t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true, where: "(status = ANY (ARRAY[1, 2]))"
   end
 
   add_foreign_key "posts", "users"
+  add_foreign_key "user_email_auth_keys", "users", column: "id"
+  add_foreign_key "user_verification_keys", "users", column: "id"
+  add_foreign_key "user_webauthn_keys", "users"
+  add_foreign_key "user_webauthn_user_ids", "users", column: "id"
 end

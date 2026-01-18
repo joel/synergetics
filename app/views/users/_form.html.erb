@@ -16,6 +16,11 @@
     <%= form.text_field :name, class: "ha-input mt-2" %>
   </div>
 
+  <div>
+    <%= form.label :email, class: "text-sm font-semibold text-[var(--ha-muted)]" %>
+    <%= form.email_field :email, class: "ha-input mt-2", autocomplete: "email" %>
+  </div>
+
   <div class="flex flex-wrap gap-2">
     <%= form.submit class: "ha-button ha-button-primary" %>
   </div>

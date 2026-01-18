@@ -23,7 +23,7 @@
 
   <div>
     <%= form.label :user_id, "Author", class: "text-sm font-semibold text-[var(--ha-muted)]" %>
-    <%= form.select :user_id, User.all.collect { |p| [p.name, p.id] }, { include_blank: false }, { class: "ha-input mt-2" } %>
+    <%= form.select :user_id, User.all.collect { |p| [p.name.presence || p.email, p.id] }, { include_blank: false }, { class: "ha-input mt-2" } %>
   </div>
 
   <div class="flex flex-wrap gap-2">

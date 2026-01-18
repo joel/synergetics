@@ -55,6 +55,6 @@ class UsersController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def user_params
-    params.expect(user: [:name])
+    params.expect(user: %i[name email])
   end
 end

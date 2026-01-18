@@ -3,7 +3,8 @@ require "rails_helper"
 RSpec.describe "users/new" do
   before do
     assign(:user, User.new(
-                    name: "MyString"
+                    name: "MyString",
+                    email: "new-user@example.com"
                   ))
   end
 
@@ -12,6 +13,7 @@ RSpec.describe "users/new" do
 
     assert_select "form[action=?][method=?]", users_path, "post" do
       assert_select "input[name=?]", "user[name]"
+      assert_select "input[name=?]", "user[email]"
     end
   end
 end

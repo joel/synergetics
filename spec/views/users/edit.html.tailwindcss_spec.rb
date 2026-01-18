@@ -3,7 +3,8 @@ require "rails_helper"
 RSpec.describe "users/edit" do
   let(:user) do
     User.create!(
-      name: "MyString"
+      name: "MyString",
+      email: "edit-user@example.com"
     )
   end
 
@@ -16,6 +17,7 @@ RSpec.describe "users/edit" do
 
     assert_select "form[action=?][method=?]", user_path(user), "post" do
       assert_select "input[name=?]", "user[name]"
+      assert_select "input[name=?]", "user[email]"
     end
   end
 end
