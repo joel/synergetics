@@ -105,6 +105,8 @@ group :development do
 
   # For CPU profiling flamegraphs
   gem "flamegraph"
+
+  gem "foreman"
 end
 
 group :test do
@@ -113,5 +115,3 @@ group :test do
   gem "rspec-rails"
   gem "selenium-webdriver"
 end
-
-gem "foreman", "~> 0.90.0"

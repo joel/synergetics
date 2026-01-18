@@ -469,7 +469,7 @@ DEPENDENCIES
   factory_bot_rails
   ffaker
   flamegraph
-  foreman (~> 0.90.0)
+  foreman
   image_processing (~> 1.2)
   importmap-rails
   kamal
