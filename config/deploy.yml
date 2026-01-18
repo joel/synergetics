@@ -107,11 +107,10 @@ accessories:
 
     # Data directory on the host
     directories:
-      - data:/var/lib/postgresql/data
+      - data:/var/lib/postgresql
 
     # Healthcheck: these become --health-cmd, --health-interval, etc.
     options:
-      network-alias: synergetics-db
       health-cmd: "pg_isready -U synergetics -d synergetics_production || exit 1"
       health-interval: 5s
       health-timeout: 3s
