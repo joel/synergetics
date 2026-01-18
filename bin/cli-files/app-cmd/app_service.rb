@@ -129,7 +129,7 @@ module AppCLI
         escaped = command_parts.map { |p| Shellwords.escape(p) }.join(" ")
 
         if reuse_existing && runner.container_running?(env_config.app_container)
-          runner.run(%Q{docker exec -it #{env_config.app_container} sh -c #{Shellwords.escape(escaped)}})
+          runner.run(%Q(docker exec -it #{env_config.app_container} sh -c #{Shellwords.escape(escaped)}))
           return
         end
 
@@ -216,7 +216,7 @@ module AppCLI
       end
 
       def network_flags
-        ["--network #{env_config.network_name}"]
+        [ "--network #{env_config.network_name}" ]
       end
 
       def traefik_flags
