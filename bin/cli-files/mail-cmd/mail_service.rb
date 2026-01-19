@@ -16,6 +16,17 @@ module AppCLI
         @shell = shell
       end
 
+      # docker run --rm --detach \
+      #   --name mail \
+      #   --publish 1080:1080 \
+      #   --network network.docker-shared-services \
+      #   --label traefik.enable=true \
+      #   --label "traefik.http.routers.isms-mailcatcher.rule=Host(`mail.workanywhere.docker`)" \
+      #   --label traefik.http.routers.isms-mailcatcher.entrypoints=websecure \
+      #   --label traefik.http.routers.isms-mailcatcher.tls=true \
+      #   --label traefik.http.services.isms-mailcatcher.loadbalancer.server.port=1080 \
+      #   --label traefik.docker.network=network.docker-shared-services \
+      #   isms/mailcatcher:0.10.0
       def start
         runner.ensure_network(Services::NETWORK_NAME)
 
