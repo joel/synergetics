@@ -59,7 +59,9 @@ class RodauthMain < Rodauth::Rails::Auth
         end
       end
 
-      email_from { ENV.fetch("RODAUTH_FROM", "no-reply@#{domain}") }
+      email_from do
+        ENV.fetch("RODAUTH_FROM", ENV.fetch("NOTIF_MAIL_FROM", "synergetics@joelazemar.com"))
+      end
 
       create_verify_account_email do
         RodauthMailer.verify_account(self.class.configuration_name, account_id, verify_account_key_value)
