@@ -71,13 +71,24 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: "synergetics.workanywhere.app", protocol: "https" }
   config.action_mailer.asset_host = "https://synergetics.workanywhere.app"
 
+  notif_mail_username = if ENV["SECRET_KEY_BASE_DUMMY"]
+                          ENV.fetch("NOTIF_MAIL_USERNAME", nil)
+                        else
+                          ENV.fetch("NOTIF_MAIL_USERNAME")
+                        end
+  notif_mail_password = if ENV["SECRET_KEY_BASE_DUMMY"]
+                          ENV.fetch("NOTIF_MAIL_PASSWORD", nil)
+                        else
+                          ENV.fetch("NOTIF_MAIL_PASSWORD")
+                        end
+
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.default_options = { from: ENV.fetch("NOTIF_MAIL_FROM", "synergetics@joelazemar.com") }
   config.action_mailer.smtp_settings = {
     address: ENV.fetch("NOTIF_MAIL_HOST", "mail.smtp2go.com"),
     port: ENV.fetch("NOTIF_MAIL_PORT", "587").to_i,
-    user_name: ENV.fetch("NOTIF_MAIL_USERNAME"),
-    password: ENV.fetch("NOTIF_MAIL_PASSWORD"),
+    user_name: notif_mail_username,
+    password: notif_mail_password,
     authentication: :plain,
     enable_starttls_auto: true
   }
