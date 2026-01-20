@@ -4,7 +4,7 @@ module Roleable
   extend ActiveSupport::Concern
 
   included do
-    attribute :roles_mask, :integer, default: -> { self.class.default_roles_mask }
+    attribute :roles_mask, :integer, default: -> { default_roles_mask }
   end
 
   class_methods do
