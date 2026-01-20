@@ -53,8 +53,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_160000) do
     t.datetime "created_at", null: false
     t.citext "email", null: false
     t.string "name"
-    t.integer "status", default: 1, null: false
     t.integer "roles_mask", default: 16, null: false
+    t.integer "status", default: 1, null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true, where: "(status = ANY (ARRAY[1, 2]))"
   end
