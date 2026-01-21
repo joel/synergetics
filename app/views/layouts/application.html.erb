@@ -175,7 +175,17 @@
                   </div>
                   <div class="space-y-1">
                     <% if rodauth.logged_in? %>
-                      <%= link_to rodauth.webauthn_setup_path, class: "#{nav_base} ha-rise", style: "animation-delay: 280ms;" do %>
+                      <%= link_to account_path, class: "#{nav_base} ha-rise", style: "animation-delay: 260ms;" do %>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
+                          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M4.5 16.5c1-2.5 3.2-4 5.5-4s4.5 1.5 5.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                          </svg>
+                        </span>
+                        <span class="ha-nav-label">My account</span>
+                      <% end %>
+
+                      <%= link_to rodauth.webauthn_setup_path, class: "#{nav_base} ha-rise", style: "animation-delay: 300ms;" do %>
                         <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
                           <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                             <path d="M5 9.5c0-2.5 2-4.5 5-4.5s5 2 5 4.5-2 4.5-5 4.5S5 12 5 9.5z" stroke="currentColor" stroke-width="1.5" />
@@ -186,7 +196,7 @@
                       <% end %>
 
                       <% if rodauth.webauthn_setup? %>
-                        <%= link_to rodauth.webauthn_remove_path, class: "#{nav_base} ha-rise", style: "animation-delay: 320ms;" do %>
+                        <%= link_to rodauth.webauthn_remove_path, class: "#{nav_base} ha-rise", style: "animation-delay: 340ms;" do %>
                           <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
                             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                               <path d="M6 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -197,7 +207,7 @@
                         <% end %>
                       <% end %>
 
-                      <%= button_to rodauth.logout_path, method: :post, form: { class: "w-full" }, class: "#{nav_base} ha-rise w-full text-left", style: "animation-delay: 360ms;" do %>
+                      <%= button_to rodauth.logout_path, method: :post, form: { class: "w-full" }, class: "#{nav_base} ha-rise w-full text-left", style: "animation-delay: 380ms;" do %>
                         <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
                           <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                             <path d="M7 5h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -207,7 +217,7 @@
                         <span class="ha-nav-label">Sign out</span>
                       <% end %>
                     <% else %>
-                      <%= link_to rodauth.login_path, class: "#{nav_base} ha-rise", style: "animation-delay: 280ms;" do %>
+                      <%= link_to rodauth.login_path, class: "#{nav_base} ha-rise", style: "animation-delay: 300ms;" do %>
                         <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
                           <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                             <path d="M7 5h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -217,7 +227,7 @@
                         <span class="ha-nav-label">Sign in</span>
                       <% end %>
 
-                      <%= link_to rodauth.create_account_path, class: "#{nav_base} ha-rise", style: "animation-delay: 320ms;" do %>
+                      <%= link_to rodauth.create_account_path, class: "#{nav_base} ha-rise", style: "animation-delay: 340ms;" do %>
                         <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
                           <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                             <path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
