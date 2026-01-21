@@ -10,7 +10,9 @@
       "Colors and button behaviors are extracted from the provided CSS.",
       "Card and chip corner radii are estimated from the provided screenshots.",
       "If this conflicts with the canonical brand guidelines, treat the brand guidelines as source of truth for product UI; these tokens reflect roadmap site styling.",
-      "Updated for app usage: buttons use the card radius and include a dark mint CTA variant."
+      "Updated for app usage: buttons use the card radius and include a dark mint CTA variant.",
+      "Light and dark theme aliases mirror app/assets/tailwind/application.css ha-* variables.",
+      "Base radii and input padding reflect the current CSS custom properties."
     ]
   },
   "colors": {
@@ -129,13 +131,14 @@
     }
   },
   "radii_px": {
-    "button": 12,
-    "button_round": 12,
+    "button": 2,
+    "button_round": 8,
     "chip": 6,
     "card": 12
   },
   "spacing_px": {
     "base": 9,
+    "input_pad_x": 15.3,
     "scale": [
       0,
       9,
@@ -150,6 +153,62 @@
   "motion": {
     "ease": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
     "duration_ms": 400
+  },
+  "themes": {
+    "light": {
+      "bg": "#00260f",
+      "bg_alt": "#001902",
+      "surface": "#ffffff",
+      "surface_muted": "#edfff5",
+      "card": "#ffffff",
+      "card_border": "#eeeef1",
+      "border": "#eeeef1",
+      "text": "#ffffff",
+      "muted": "#eeeef1",
+      "panel": "#00260f",
+      "panel_strong": "#001902",
+      "panel_text": "#ffffff",
+      "panel_muted": "#eeeef1",
+      "accent": "#36fe97",
+      "accent_strong": "#29f18a",
+      "accent_2": "#36fdf6",
+      "danger": "#fd365e",
+      "danger_strong": "#f02951",
+      "ring": "#36fe97",
+      "ring_shadow": "#d5ffea",
+      "card_shadow": "0 1px 0 0 #eeeef1",
+      "card_text": "#000000",
+      "card_muted": "#00260f",
+      "card_surface_muted": "#d5ffea",
+      "chip_ghost_hover": "#c8f2dd"
+    },
+    "dark": {
+      "bg": "#001902",
+      "bg_alt": "#00260f",
+      "surface": "#00260f",
+      "surface_muted": "#001902",
+      "card": "#00260f",
+      "card_border": "#001902",
+      "border": "#001902",
+      "text": "#ffffff",
+      "muted": "#eeeef1",
+      "panel": "#00260f",
+      "panel_strong": "#001902",
+      "panel_text": "#ffffff",
+      "panel_muted": "#eeeef1",
+      "accent": "#36fe97",
+      "accent_strong": "#29f18a",
+      "accent_2": "#36fdf6",
+      "danger": "#fd365e",
+      "danger_strong": "#f02951",
+      "ring": "#36fe97",
+      "ring_shadow": "#d5ffea",
+      "card_shadow": "0 1px 0 0 #001902",
+      "card_text": "#ffffff",
+      "card_muted": "#eeeef1",
+      "card_surface_muted": "#001902",
+      "chip_ghost_hover": "#001902"
+    }
   },
   "components": {
     "button": {
@@ -220,19 +279,50 @@
         },
         "ghost": {
           "bg": "transparent",
-          "text": "#000000",
+          "text": {
+            "light": "#000000",
+            "dark": "#ffffff"
+          },
           "hover": {
-            "bg": "mintTintHover",
-            "text": "#000000"
+            "bg": {
+              "light": "#c8f2dd",
+              "dark": "#001902"
+            },
+            "text": {
+              "light": "#000000",
+              "dark": "#ffffff"
+            }
           }
         }
       }
     },
     "card": {
-      "bg": "#ffffff",
+      "bg": {
+        "light": "#ffffff",
+        "dark": "#00260f"
+      },
+      "border": {
+        "light": "#eeeef1",
+        "dark": "#001902"
+      },
+      "text": {
+        "light": "#000000",
+        "dark": "#ffffff"
+      },
+      "muted_text": {
+        "light": "#00260f",
+        "dark": "#eeeef1"
+      },
+      "surface_muted": {
+        "light": "#d5ffea",
+        "dark": "#001902"
+      },
       "radius": 12,
       "padding": 24,
-      "shadow": "subtle (single-step, barely visible)"
+      "shadow": {
+        "light": "0 1px 0 0 #eeeef1",
+        "dark": "0 1px 0 0 #001902"
+      }
     }
   }
 }
