@@ -8,7 +8,7 @@ class PostsController < ApplicationController
 
   # GET /posts
   def index
-    @posts = Post.all
+    @posts = Post.includes(:user).all
   end
 
   # GET /posts/1

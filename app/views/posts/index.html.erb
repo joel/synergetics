@@ -6,7 +6,9 @@
       <p class="mt-2 text-sm text-[var(--ha-muted)]">Keep updates organized and visible for the whole team.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <%= link_to "New post", new_post_path, class: "ha-button ha-button-primary" %>
+      <% if allowed_to?(:new?, Post) %>
+        <%= link_to "New post", new_post_path, class: "ha-button ha-button-primary" %>
+      <% end %>
     </div>
   </div>
 

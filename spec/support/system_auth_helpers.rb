@@ -11,7 +11,15 @@ module SystemAuthHelpers
     click_on "Create Account"
     expect(page).to have_current_path("/", ignore_query: true)
 
-    visit "/test/login?email=#{CGI.escape(email)}"
+    login_as(email: email)
+  end
+
+  def login_as(user: nil, email: nil)
+    if user
+      visit "/test/login?user_id=#{CGI.escape(user.id.to_s)}"
+    else
+      visit "/test/login?email=#{CGI.escape(email.to_s)}"
+    end
   end
 end
 

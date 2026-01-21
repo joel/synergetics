@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  include ActionPolicy::Behaviour
+  include ActionPolicy::Controller
 
   authorize :user, through: :current_user
 

@@ -132,13 +132,15 @@
                 Quick Actions
               </div>
               <div class="space-y-1">
-                <%= link_to new_post_path, class: "#{nav_base} ha-rise", style: "animation-delay: 160ms;" do %>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
-                    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                    </svg>
-                  </span>
-                  <span class="ha-nav-label">New post</span>
+                <% if allowed_to?(:new?, Post) %>
+                  <%= link_to new_post_path, class: "#{nav_base} ha-rise", style: "animation-delay: 160ms;" do %>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10">
+                      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="ha-nav-label">New post</span>
+                  <% end %>
                 <% end %>
 
                 <%= link_to new_user_path, class: "#{nav_base} ha-rise", style: "animation-delay: 200ms;" do %>
