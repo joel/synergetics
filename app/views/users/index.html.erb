@@ -6,7 +6,9 @@
       <div class="mt-2 text-sm text-[var(--ha-muted)]">Manage the people connected to your posts.</div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <%= link_to "New user", new_user_path, class: "ha-button ha-button-primary" %>
+      <% if allowed_to?(:new?, User) %>
+        <%= link_to "New user", new_user_path, class: "ha-button ha-button-primary" %>
+      <% end %>
     </div>
   </div>
 

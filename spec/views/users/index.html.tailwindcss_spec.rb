@@ -12,6 +12,7 @@ RSpec.describe "users/index" do
                email: "user-two@example.com"
              )
            ])
+    controller.define_singleton_method(:current_user) { User.new(roles: [:admin]) }
   end
 
   it "renders a list of users" do

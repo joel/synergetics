@@ -25,6 +25,10 @@ RSpec.describe "/users" do
     { name: "Test User", email: nil }
   end
 
+  let!(:admin) { create(:user, :admin) }
+
+  before { stub_current_user(admin) }
+
   describe "GET /index" do
     it "renders a successful response" do
       User.create! valid_attributes
@@ -66,7 +70,8 @@ RSpec.describe "/users" do
 
       it "redirects to the created user" do
         post users_url, params: { user: valid_attributes }
-        expect(response).to redirect_to(user_url(User.last))
+        created_user = User.find_by!(email: valid_attributes[:email])
+        expect(response).to redirect_to(user_url(created_user))
       end
     end
 

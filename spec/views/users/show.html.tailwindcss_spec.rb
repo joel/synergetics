@@ -6,6 +6,7 @@ RSpec.describe "users/show" do
                     name: "Name",
                     email: "show-user@example.com"
                   ))
+    controller.define_singleton_method(:current_user) { User.new(roles: [:admin]) }
   end
 
   it "renders attributes in <p>" do
