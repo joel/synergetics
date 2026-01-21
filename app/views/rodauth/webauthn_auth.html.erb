@@ -13,7 +13,7 @@
     <%= form.hidden_field rodauth.webauthn_auth_challenge_hmac_param, value: rodauth.compute_hmac(cred.challenge) %>
     <%= form.text_field rodauth.webauthn_auth_param, value: "", id: "webauthn-auth", class: "hidden", aria: { hidden: "true" } %>
     <div id="webauthn-auth-button">
-      <%= form.submit rodauth.webauthn_auth_button, class: "ha-button ha-button-primary w-full" %>
+      <%= form.submit rodauth.webauthn_auth_button, class: "ha-button ha-button-dark w-full" %>
     </div>
   <% end %>
 </div>
