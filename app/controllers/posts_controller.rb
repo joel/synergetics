@@ -3,6 +3,8 @@
 # Source: https://github.com/rails/rails/blob/7-1-stable/railties/lib/rails/generators/rails/scaffold_controller/templates/controller.rb.tt
 class PostsController < ApplicationController
   before_action :set_post, only: %i[show edit update destroy]
+  before_action :require_authenticated_user!, only: %i[new create edit update destroy]
+  before_action :authorize_post!, only: %i[edit update destroy]
 
   # GET /posts
   def index
@@ -51,6 +53,10 @@ class PostsController < ApplicationController
   # Use callbacks to share common setup or constraints between actions.
   def set_post
     @post = Post.find(params[:id])
+  end
+
+  def authorize_post!
+    authorize! @post, to: :"#{action_name}?"
   end
 
   # Only allow a list of trusted parameters through.

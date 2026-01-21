@@ -36,6 +36,9 @@ gem "sequel-activerecord_connection", require: false
 gem "tilt", require: false
 gem "webauthn"
 
+# Authorization
+gem "action_policy"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

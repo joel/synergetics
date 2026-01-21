@@ -5,6 +5,10 @@ FactoryBot.define do
   factory :user do
     name { "MyString" }
     email { generate(:email) }
+
+    trait :admin do
+      roles { [:admin] }
+    end
   end
   # Here !!!
 end
