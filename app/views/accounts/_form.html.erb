@@ -1,7 +1,7 @@
 <%= form_with(model: user, url: account_path, class: "space-y-6") do |form| %>
   <% if user.errors.any? %>
-    <div id="error_explanation" class="ha-card border border-red-200 bg-red-50/80 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200">
-      <h2 class="font-semibold"><%= pluralize(user.errors.count, "error") %> prohibited this account from being saved:</h2>
+    <div id="error_explanation" class="ha-card ha-alert px-4 py-3 text-sm">
+      <h2 class="ha-lead font-semibold"><%= pluralize(user.errors.count, "error") %> prohibited this account from being saved:</h2>
 
       <ul class="mt-2 list-disc space-y-1 pl-5">
         <% user.errors.each do |error| %>

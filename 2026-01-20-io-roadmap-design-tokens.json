@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "name": "IO Roadmap Web Design Tokens",
+    "source_files": [
+      "io-Roadmap-Custom.css",
+      "io-Roadmap-Style.css",
+      "Roadmap screenshots"
+    ],
+    "notes": [
+      "Colors and button behaviors are extracted from the provided CSS.",
+      "Card and chip corner radii are estimated from the provided screenshots.",
+      "If this conflicts with the canonical brand guidelines, treat the brand guidelines as source of truth for product UI; these tokens reflect roadmap site styling."
+    ]
+  },
+  "colors": {
+    "dark": {
+      "moss": {
+        "hex": "#00260f",
+        "hover": "#001902",
+        "css_id": "208510"
+      },
+      "black": {
+        "hex": "#000000",
+        "css_id": "jevc"
+      }
+    },
+    "light": {
+      "white": {
+        "hex": "#ffffff",
+        "hover": "#f2f2f2",
+        "css_id": "305590"
+      },
+      "grey": {
+        "hex": "#eeeef1",
+        "hover": "#e1e1e4",
+        "css_id": "199286"
+      },
+      "mintWash": {
+        "hex": "#edfff5",
+        "hover": "#e0f2e8",
+        "css_id": "136779"
+      },
+      "mintTint": {
+        "hex": "#d5ffea",
+        "hover": "#c8f2dd",
+        "css_id": "168163"
+      },
+      "mintTint2": {
+        "hex": "#aeffd6",
+        "hover": "#a1f2c9",
+        "css_id": "825400"
+      }
+    },
+    "brand": {
+      "mint": {
+        "hex": "#36fe97",
+        "hover": "#29f18a",
+        "css_id": "615456"
+      },
+      "cyan": {
+        "hex": "#36fdf6",
+        "hover": "#29f0e9",
+        "css_id": "212626"
+      },
+      "magenta": {
+        "hex": "#fd36e9",
+        "hover": "#f029dc",
+        "css_id": "320975"
+      },
+      "purple": {
+        "hex": "#9136ff",
+        "hover": "#8429f2",
+        "css_id": "213879"
+      },
+      "blue": {
+        "hex": "#365afd",
+        "hover": "#294df0",
+        "css_id": "136502"
+      },
+      "orange": {
+        "hex": "#fe8336",
+        "hover": "#f17629",
+        "css_id": "529137"
+      },
+      "yellow": {
+        "hex": "#ffe037",
+        "hover": "#f2d32a",
+        "css_id": "845872"
+      },
+      "red": {
+        "hex": "#fd365e",
+        "hover": "#f02951",
+        "css_id": "161254"
+      },
+      "linkAccent": {
+        "hex": "#1de57e"
+      }
+    },
+    "borders": {
+      "hairline": {
+        "hex": "#eaeaea"
+      }
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "neulis-sans, sans-serif",
+      "menu": "neulis-sans, sans-serif"
+    },
+    "letter_spacing": {
+      "headings": "-0.04em"
+    },
+    "weights": {
+      "headings": 600,
+      "menu": 400
+    },
+    "sizes_px": {
+      "h1": 80,
+      "h2": 70,
+      "h3": 60,
+      "h4": 50,
+      "h5": 40,
+      "h6": 30,
+      "lead": 20,
+      "small": 12,
+      "menu_desktop": 14,
+      "menu_mobile": 12
+    }
+  },
+  "radii_px": {
+    "button": 2,
+    "button_round": 8,
+    "chip": 6,
+    "card": 12
+  },
+  "spacing_px": {
+    "base": 9,
+    "scale": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      72
+    ]
+  },
+  "motion": {
+    "ease": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "duration_ms": 400
+  },
+  "components": {
+    "button": {
+      "variants": {
+        "solid": {
+          "default": {
+            "bg": "accent",
+            "text": "#ffffff",
+            "border": "accent"
+          },
+          "hover": {
+            "bg": "transparent",
+            "text": "accent",
+            "border": "accent"
+          }
+        },
+        "flat": {
+          "default": {
+            "bg": "accent",
+            "text": "#ffffff"
+          },
+          "hover": {
+            "bg": "accentHover",
+            "text": "#ffffff"
+          }
+        },
+        "outline": {
+          "default": {
+            "bg": "transparent",
+            "text": "accent",
+            "border": "accent"
+          },
+          "hover": {
+            "bg": "accent",
+            "text": "#ffffff",
+            "border": "accent"
+          }
+        }
+      }
+    },
+    "chip": {
+      "shape": "rounded-rectangle",
+      "padding": "6px 10px",
+      "min_height": 24,
+      "text_transform": "none",
+      "variants_examples": {
+        "light": {
+          "bg": "mintTint",
+          "text": "#000000"
+        },
+        "dark": {
+          "bg": "#000000",
+          "text": "cyan"
+        }
+      }
+    },
+    "card": {
+      "bg": "#ffffff",
+      "radius": 12,
+      "padding": 24,
+      "shadow": "subtle (single-step, barely visible)"
+    }
+  }
+}
