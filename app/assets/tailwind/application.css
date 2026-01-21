@@ -88,17 +88,18 @@
     --ha-card-text: var(--io-black);
     --ha-card-muted: var(--io-dark-moss);
     --ha-card-surface-muted: var(--io-mint-tint);
+    --ha-chip-ghost-hover: var(--io-mint-tint-hover);
   }
 
   .dark {
-    color-scheme: light;
-    --ha-bg: var(--io-dark-moss);
-    --ha-bg-alt: var(--io-dark-moss-hover);
-    --ha-surface: var(--io-white);
-    --ha-surface-muted: var(--io-mint-wash);
-    --ha-card: var(--io-white);
-    --ha-card-border: var(--io-light-grey);
-    --ha-border: var(--io-light-grey);
+    color-scheme: dark;
+    --ha-bg: var(--io-dark-moss-hover);
+    --ha-bg-alt: var(--io-dark-moss);
+    --ha-surface: var(--io-dark-moss);
+    --ha-surface-muted: var(--io-dark-moss-hover);
+    --ha-card: var(--io-dark-moss);
+    --ha-card-border: var(--io-dark-moss-hover);
+    --ha-border: var(--io-dark-moss-hover);
     --ha-text: var(--io-white);
     --ha-muted: var(--io-light-grey);
     --ha-panel: var(--io-dark-moss);
@@ -112,10 +113,11 @@
     --ha-danger-strong: var(--io-red-hover);
     --ha-ring: var(--io-mint);
     --ha-ring-shadow: var(--io-mint-tint);
-    --ha-card-shadow: 0 1px 0 0 var(--io-light-grey);
-    --ha-card-text: var(--io-black);
-    --ha-card-muted: var(--io-dark-moss);
-    --ha-card-surface-muted: var(--io-mint-tint);
+    --ha-card-shadow: 0 1px 0 0 var(--io-dark-moss-hover);
+    --ha-card-text: var(--io-white);
+    --ha-card-muted: var(--io-light-grey);
+    --ha-card-surface-muted: var(--io-dark-moss-hover);
+    --ha-chip-ghost-hover: var(--io-dark-moss-hover);
   }
 
   html,
@@ -423,20 +425,20 @@
   }
 
   .ha-chip-outline {
-    border: 1px solid var(--io-light-grey);
-    background: var(--io-white);
-    color: var(--io-dark-moss);
+    border: 1px solid var(--ha-card-border);
+    background: var(--ha-card);
+    color: var(--ha-card-text);
   }
 
   .ha-chip-ghost {
     border: 1px solid transparent;
     background: transparent;
-    color: var(--io-black);
+    color: var(--ha-card-text);
   }
 
   .ha-chip-ghost:hover {
-    background: var(--io-mint-tint-hover);
-    color: var(--io-black);
+    background: var(--ha-chip-ghost-hover);
+    color: var(--ha-card-text);
   }
 
   .ha-chip-link {
@@ -445,20 +447,20 @@
 
   .ha-notice {
     border-radius: var(--io-radius-card);
-    border: 1px solid var(--io-mint-tint-2);
-    background: var(--io-mint-wash);
-    color: var(--io-dark-moss);
-    --ha-text: var(--io-dark-moss);
-    --ha-muted: var(--io-dark-moss);
+    border: 1px solid var(--ha-ring-shadow);
+    background: var(--ha-surface-muted);
+    color: var(--ha-card-text);
+    --ha-text: var(--ha-card-text);
+    --ha-muted: var(--ha-card-text);
   }
 
   .ha-alert {
     border-radius: var(--io-radius-card);
-    border: 1px solid var(--io-red);
-    background: var(--io-white);
-    color: var(--io-red);
-    --ha-text: var(--io-red);
-    --ha-muted: var(--io-red);
+    border: 1px solid var(--ha-danger);
+    background: var(--ha-surface);
+    color: var(--ha-danger);
+    --ha-text: var(--ha-danger);
+    --ha-muted: var(--ha-danger);
   }
 
   .ha-error-text {
