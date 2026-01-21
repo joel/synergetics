@@ -9,7 +9,8 @@
     "notes": [
       "Colors and button behaviors are extracted from the provided CSS.",
       "Card and chip corner radii are estimated from the provided screenshots.",
-      "If this conflicts with the canonical brand guidelines, treat the brand guidelines as source of truth for product UI; these tokens reflect roadmap site styling."
+      "If this conflicts with the canonical brand guidelines, treat the brand guidelines as source of truth for product UI; these tokens reflect roadmap site styling.",
+      "Updated for app usage: buttons use the card radius and include a dark mint CTA variant."
     ]
   },
   "colors": {
@@ -128,8 +129,8 @@
     }
   },
   "radii_px": {
-    "button": 2,
-    "button_round": 8,
+    "button": 12,
+    "button_round": 12,
     "chip": 6,
     "card": 12
   },
@@ -152,6 +153,8 @@
   },
   "components": {
     "button": {
+      "padding": "10.5px 27px",
+      "radius_px": 12,
       "variants": {
         "solid": {
           "default": {
@@ -186,6 +189,18 @@
             "text": "#ffffff",
             "border": "accent"
           }
+        },
+        "dark": {
+          "default": {
+            "bg": "black",
+            "text": "mint",
+            "border": "black"
+          },
+          "hover": {
+            "bg": "transparent",
+            "text": "mintHover",
+            "border": "mintHover"
+          }
         }
       }
     },
@@ -201,7 +216,15 @@
         },
         "dark": {
           "bg": "#000000",
-          "text": "cyan"
+          "text": "mint"
+        },
+        "ghost": {
+          "bg": "transparent",
+          "text": "#000000",
+          "hover": {
+            "bg": "mintTintHover",
+            "text": "#000000"
+          }
         }
       }
     },
