@@ -68,16 +68,32 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = true
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  config.action_mailer.default_url_options = { host: "synergetics.workanywhere.app", protocol: "https" }
+  config.action_mailer.asset_host = "https://synergetics.workanywhere.app"
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
-  # config.action_mailer.smtp_settings = {
-  #   user_name: Rails.application.credentials.dig(:smtp, :user_name),
-  #   password: Rails.application.credentials.dig(:smtp, :password),
-  #   address: "smtp.example.com",
-  #   port: 587,
-  #   authentication: :plain
-  # }
+  notif_mail_username = if ENV["SECRET_KEY_BASE_DUMMY"]
+                          ENV.fetch("NOTIF_MAIL_USERNAME", nil)
+                        else
+                          ENV.fetch("NOTIF_MAIL_USERNAME")
+                        end
+  notif_mail_password = if ENV["SECRET_KEY_BASE_DUMMY"]
+                          ENV.fetch("NOTIF_MAIL_PASSWORD", nil)
+                        else
+                          ENV.fetch("NOTIF_MAIL_PASSWORD")
+                        end
+
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.default_options = { from: ENV.fetch("NOTIF_MAIL_FROM", "synergetics@joelazemar.com") }
+  config.action_mailer.smtp_settings = {
+    address: ENV.fetch("NOTIF_MAIL_HOST", "mail.smtp2go.com"),
+    port: ENV.fetch("NOTIF_MAIL_PORT", "587").to_i,
+    user_name: notif_mail_username,
+    password: notif_mail_password,
+    authentication: :plain,
+    enable_starttls_auto: true
+  }
+
+  # config.x.notif_mail_to = ENV.fetch("NOTIF_MAIL_TO", "joel.azemar@gmail.com")
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

@@ -47,7 +47,7 @@ module AppCLI
           build
         end
 
-        ensure_bundle_installed if env_config.short == "dev"
+        # ensure_bundle_installed if env_config.short == "dev"
       end
 
       def start
@@ -60,7 +60,7 @@ module AppCLI
 
         runner.run(
           [
-            "docker run --rm --detach",
+            "docker run --rm -d",
             "--name #{env_config.app_container}",
             "--publish 8080:9292",
             *network_flags,
@@ -204,8 +204,8 @@ module AppCLI
         end
 
         if env_config.short == "dev"
-          flags << "--volume #{AppCLI::ROOT}:/rails"
-          flags << "--volume #{env_config.bundle_volume}:/usr/local/bundle"
+          # flags << "--volume #{AppCLI::ROOT}:/rails"
+          # flags << "--volume #{env_config.bundle_volume}:/usr/local/bundle"
         end
 
         if env_config.sqlite3?
