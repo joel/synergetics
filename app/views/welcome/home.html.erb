@@ -2,9 +2,9 @@
   <div class="ha-card p-8">
     <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ha-muted)]">Synergetics Hub</p>
-        <h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Welcome home</h1>
-        <p class="mt-3 text-sm text-[var(--ha-muted)]">Keep posts and people aligned with a clean, focused workspace.</p>
+        <p class="ha-kicker">Synergetics Hub</p>
+        <h1 class="mt-2 ha-heading ha-heading-1">Welcome home</h1>
+        <p class="mt-3 ha-lead text-[var(--ha-muted)]">Keep posts and people aligned with a clean, focused workspace.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <%= link_to "View posts", posts_path, class: "ha-button ha-button-primary" %>
@@ -17,8 +17,8 @@
 
   <div class="grid gap-4 md:grid-cols-2">
     <div class="ha-card p-6 ha-rise" style="animation-delay: 80ms;">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ha-muted)]">Posts</p>
-      <h2 class="mt-2 text-2xl font-semibold">Share updates</h2>
+      <p class="ha-kicker">Posts</p>
+      <h2 class="mt-2 ha-heading ha-heading-5">Share updates</h2>
       <p class="mt-3 text-sm text-[var(--ha-muted)]">Create and manage posts that keep your team in the loop.</p>
       <div class="mt-5 flex flex-wrap gap-2">
         <% if allowed_to?(:new?, Post) %>
@@ -30,8 +30,8 @@
 
     <% if allowed_to?(:index?, User) %>
       <div class="ha-card p-6 ha-rise" style="animation-delay: 160ms;">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ha-muted)]">Users</p>
-        <h2 class="mt-2 text-2xl font-semibold">Stay connected</h2>
+        <p class="ha-kicker">Users</p>
+        <h2 class="mt-2 ha-heading ha-heading-5">Stay connected</h2>
         <p class="mt-3 text-sm text-[var(--ha-muted)]">Manage who owns and contributes to the latest updates.</p>
         <div class="mt-5 flex flex-wrap gap-2">
           <%= link_to "New user", new_user_path, class: "ha-button ha-button-primary" %>
@@ -42,8 +42,8 @@
 
     <% if rodauth.logged_in? %>
       <div class="ha-card p-6 ha-rise" style="animation-delay: 240ms;">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ha-muted)]">Security</p>
-        <h2 class="mt-2 text-2xl font-semibold">Add a passkey</h2>
+        <p class="ha-kicker">Security</p>
+        <h2 class="mt-2 ha-heading ha-heading-5">Add a passkey</h2>
         <p class="mt-3 text-sm text-[var(--ha-muted)]">Register a passkey per device for faster, safer sign-ins.</p>
         <div class="mt-5 flex flex-wrap gap-2">
           <%= link_to "Add passkey", rodauth.webauthn_setup_path, class: "ha-button ha-button-primary" %>
@@ -54,12 +54,12 @@
       </div>
     <% else %>
       <div class="ha-card p-6 ha-rise" style="animation-delay: 240ms;">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ha-muted)]">Access</p>
-        <h2 class="mt-2 text-2xl font-semibold">Sign in faster</h2>
+        <p class="ha-kicker">Access</p>
+        <h2 class="mt-2 ha-heading ha-heading-5">Sign in faster</h2>
         <p class="mt-3 text-sm text-[var(--ha-muted)]">Use a one-time email link or a passkey to access your workspace.</p>
         <div class="mt-5 flex flex-wrap gap-2">
           <%= link_to "Sign in", rodauth.login_path, class: "ha-button ha-button-primary" %>
-          <%= link_to "Create account", rodauth.create_account_path, class: "ha-button ha-button-secondary" %>
+          <%= link_to "Create account", rodauth.create_account_path, class: "ha-button ha-button-dark" %>
         </div>
       </div>
     <% end %>

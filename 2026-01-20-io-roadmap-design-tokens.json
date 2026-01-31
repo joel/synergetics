@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "name": "IO Roadmap Web Design Tokens",
+    "source_files": [
+      "io-Roadmap-Custom.css",
+      "io-Roadmap-Style.css",
+      "Roadmap screenshots"
+    ],
+    "notes": [
+      "Colors and button behaviors are extracted from the provided CSS.",
+      "Card and chip corner radii are estimated from the provided screenshots.",
+      "If this conflicts with the canonical brand guidelines, treat the brand guidelines as source of truth for product UI; these tokens reflect roadmap site styling.",
+      "Updated for app usage: buttons use the card radius and include a dark mint CTA variant.",
+      "Light and dark theme aliases mirror app/assets/tailwind/application.css ha-* variables.",
+      "Base radii and input padding reflect the current CSS custom properties."
+    ]
+  },
+  "colors": {
+    "dark": {
+      "moss": {
+        "hex": "#00260f",
+        "hover": "#001902",
+        "css_id": "208510"
+      },
+      "black": {
+        "hex": "#000000",
+        "css_id": "jevc"
+      }
+    },
+    "light": {
+      "white": {
+        "hex": "#ffffff",
+        "hover": "#f2f2f2",
+        "css_id": "305590"
+      },
+      "grey": {
+        "hex": "#eeeef1",
+        "hover": "#e1e1e4",
+        "css_id": "199286"
+      },
+      "mintWash": {
+        "hex": "#edfff5",
+        "hover": "#e0f2e8",
+        "css_id": "136779"
+      },
+      "mintTint": {
+        "hex": "#d5ffea",
+        "hover": "#c8f2dd",
+        "css_id": "168163"
+      },
+      "mintTint2": {
+        "hex": "#aeffd6",
+        "hover": "#a1f2c9",
+        "css_id": "825400"
+      }
+    },
+    "brand": {
+      "mint": {
+        "hex": "#36fe97",
+        "hover": "#29f18a",
+        "css_id": "615456"
+      },
+      "cyan": {
+        "hex": "#36fdf6",
+        "hover": "#29f0e9",
+        "css_id": "212626"
+      },
+      "magenta": {
+        "hex": "#fd36e9",
+        "hover": "#f029dc",
+        "css_id": "320975"
+      },
+      "purple": {
+        "hex": "#9136ff",
+        "hover": "#8429f2",
+        "css_id": "213879"
+      },
+      "blue": {
+        "hex": "#365afd",
+        "hover": "#294df0",
+        "css_id": "136502"
+      },
+      "orange": {
+        "hex": "#fe8336",
+        "hover": "#f17629",
+        "css_id": "529137"
+      },
+      "yellow": {
+        "hex": "#ffe037",
+        "hover": "#f2d32a",
+        "css_id": "845872"
+      },
+      "red": {
+        "hex": "#fd365e",
+        "hover": "#f02951",
+        "css_id": "161254"
+      },
+      "linkAccent": {
+        "hex": "#1de57e"
+      }
+    },
+    "borders": {
+      "hairline": {
+        "hex": "#eaeaea"
+      }
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "neulis-sans, sans-serif",
+      "menu": "neulis-sans, sans-serif"
+    },
+    "letter_spacing": {
+      "headings": "-0.04em"
+    },
+    "weights": {
+      "headings": 600,
+      "menu": 400
+    },
+    "sizes_px": {
+      "h1": 80,
+      "h2": 70,
+      "h3": 60,
+      "h4": 50,
+      "h5": 40,
+      "h6": 30,
+      "lead": 20,
+      "small": 12,
+      "menu_desktop": 14,
+      "menu_mobile": 12
+    }
+  },
+  "radii_px": {
+    "button": 2,
+    "button_round": 8,
+    "chip": 6,
+    "card": 12
+  },
+  "spacing_px": {
+    "base": 9,
+    "input_pad_x": 15.3,
+    "scale": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      72
+    ]
+  },
+  "motion": {
+    "ease": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "duration_ms": 400
+  },
+  "themes": {
+    "light": {
+      "bg": "#00260f",
+      "bg_alt": "#001902",
+      "surface": "#ffffff",
+      "surface_muted": "#edfff5",
+      "card": "#ffffff",
+      "card_border": "#eeeef1",
+      "border": "#eeeef1",
+      "text": "#ffffff",
+      "muted": "#eeeef1",
+      "panel": "#00260f",
+      "panel_strong": "#001902",
+      "panel_text": "#ffffff",
+      "panel_muted": "#eeeef1",
+      "accent": "#36fe97",
+      "accent_strong": "#29f18a",
+      "accent_2": "#36fdf6",
+      "danger": "#fd365e",
+      "danger_strong": "#f02951",
+      "ring": "#36fe97",
+      "ring_shadow": "#d5ffea",
+      "card_shadow": "0 1px 0 0 #eeeef1",
+      "card_text": "#000000",
+      "card_muted": "#00260f",
+      "card_surface_muted": "#d5ffea",
+      "chip_ghost_hover": "#c8f2dd"
+    },
+    "dark": {
+      "bg": "#001902",
+      "bg_alt": "#00260f",
+      "surface": "#00260f",
+      "surface_muted": "#001902",
+      "card": "#00260f",
+      "card_border": "#001902",
+      "border": "#001902",
+      "text": "#ffffff",
+      "muted": "#eeeef1",
+      "panel": "#00260f",
+      "panel_strong": "#001902",
+      "panel_text": "#ffffff",
+      "panel_muted": "#eeeef1",
+      "accent": "#36fe97",
+      "accent_strong": "#29f18a",
+      "accent_2": "#36fdf6",
+      "danger": "#fd365e",
+      "danger_strong": "#f02951",
+      "ring": "#36fe97",
+      "ring_shadow": "#d5ffea",
+      "card_shadow": "0 1px 0 0 #001902",
+      "card_text": "#ffffff",
+      "card_muted": "#eeeef1",
+      "card_surface_muted": "#001902",
+      "chip_ghost_hover": "#001902"
+    }
+  },
+  "components": {
+    "button": {
+      "padding": "10.5px 27px",
+      "radius_px": 12,
+      "variants": {
+        "solid": {
+          "default": {
+            "bg": "accent",
+            "text": "#ffffff",
+            "border": "accent"
+          },
+          "hover": {
+            "bg": "transparent",
+            "text": "accent",
+            "border": "accent"
+          }
+        },
+        "flat": {
+          "default": {
+            "bg": "accent",
+            "text": "#ffffff"
+          },
+          "hover": {
+            "bg": "accentHover",
+            "text": "#ffffff"
+          }
+        },
+        "outline": {
+          "default": {
+            "bg": "transparent",
+            "text": "accent",
+            "border": "accent"
+          },
+          "hover": {
+            "bg": "accent",
+            "text": "#ffffff",
+            "border": "accent"
+          }
+        },
+        "dark": {
+          "default": {
+            "bg": "black",
+            "text": "mint",
+            "border": "black"
+          },
+          "hover": {
+            "bg": "transparent",
+            "text": "mintHover",
+            "border": "mintHover"
+          }
+        }
+      }
+    },
+    "chip": {
+      "shape": "rounded-rectangle",
+      "padding": "6px 10px",
+      "min_height": 24,
+      "text_transform": "none",
+      "variants_examples": {
+        "light": {
+          "bg": "mintTint",
+          "text": "#000000"
+        },
+        "dark": {
+          "bg": "#000000",
+          "text": "mint"
+        },
+        "ghost": {
+          "bg": "transparent",
+          "text": {
+            "light": "#000000",
+            "dark": "#ffffff"
+          },
+          "hover": {
+            "bg": {
+              "light": "#c8f2dd",
+              "dark": "#001902"
+            },
+            "text": {
+              "light": "#000000",
+              "dark": "#ffffff"
+            }
+          }
+        }
+      }
+    },
+    "card": {
+      "bg": {
+        "light": "#ffffff",
+        "dark": "#00260f"
+      },
+      "border": {
+        "light": "#eeeef1",
+        "dark": "#001902"
+      },
+      "text": {
+        "light": "#000000",
+        "dark": "#ffffff"
+      },
+      "muted_text": {
+        "light": "#00260f",
+        "dark": "#eeeef1"
+      },
+      "surface_muted": {
+        "light": "#d5ffea",
+        "dark": "#001902"
+      },
+      "radius": 12,
+      "padding": 24,
+      "shadow": {
+        "light": "0 1px 0 0 #eeeef1",
+        "dark": "0 1px 0 0 #001902"
+      }
+    }
+  }
+}

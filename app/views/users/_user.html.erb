@@ -1,14 +1,14 @@
 <div id="<%= dom_id user %>" class="ha-card p-6">
   <div class="flex items-start justify-between gap-4">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ha-muted)]">User</p>
-      <p class="mt-2 text-lg font-semibold text-[var(--ha-text)]"><%= user.name %></p>
+      <p class="ha-kicker">User</p>
+      <p class="mt-2 ha-heading ha-heading-6"><%= user.name %></p>
       <div class="mt-3 flex items-center gap-2 text-xs text-[var(--ha-muted)]">
-        <span class="rounded-full bg-[var(--ha-surface-muted)] px-2 py-1">Email</span>
+        <span class="ha-chip ha-chip-light">Email</span>
         <span class="font-semibold text-[var(--ha-text)]"><%= user.email %></span>
       </div>
     </div>
-    <span class="rounded-full border border-[var(--ha-border)] bg-[var(--ha-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--ha-muted)]">#<%= user.id %></span>
+    <span class="ha-chip ha-chip-outline">#<%= user.id %></span>
   </div>
 
   <% if action_name != "show" %>
