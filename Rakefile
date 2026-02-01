@@ -26,11 +26,11 @@ end
 require "thor"
 
 desc "Run all checks"
-task default: %w[spec rubocop erb_lint] do
+task default: %w[spec rubocop] do
   Thor::Base.shell.new.say_status :OK, "All checks passed!"
 end
 
 desc "Apply auto-corrections"
-task fix: %w[rubocop:autocorrect_all erb_lint:autocorrect] do
+task fix: %w[rubocop:autocorrect_all] do
   Thor::Base.shell.new.say_status :OK, "All fixes applied!"
 end

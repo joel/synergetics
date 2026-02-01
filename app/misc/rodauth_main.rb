@@ -57,6 +57,36 @@ class RodauthMain < Rodauth::Rails::Auth
           remove_session_value(verify_account_session_key)
           verify_account_response
         end
+
+        def view(page, title)
+          set_title(title)
+          rails_controller_instance.content_type = Mime[:html].to_s
+
+          if (view = phlex_view_for(page))
+            rails_render(renderable: view, layout: true, formats: :html)
+          else
+            super
+          end
+        end
+
+        def render(page)
+          if (view = phlex_view_for(page))
+            rails_render(renderable: view, layout: false)
+          else
+            super
+          end
+        end
+
+        private
+
+        def phlex_view_for(page)
+          page_name = page.to_s.tr("-", "_")
+          class_name = page_name.split("_").map(&:capitalize).join
+
+          Views::Rodauth.const_get(class_name).new
+        rescue NameError
+          nil
+        end
       end
 
       email_from do

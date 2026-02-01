@@ -2,5 +2,5 @@
 
 class ApplicationMailer < ActionMailer::Base
   default from: ENV.fetch("NOTIF_MAIL_FROM", "synergetics@joelazemar.com")
-  layout "mailer"
+  layout false
 end
