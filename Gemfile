@@ -5,6 +5,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby "4.0.1"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
+gem "phlex-rails"
 gem "rails", "~> 8.1.1"
 
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
@@ -87,7 +88,6 @@ group :development do
   gem "web-console"
 
   gem "bundle-audit", require: false
-  gem "erb_lint", require: false
   gem "rubocop", require: false
   gem "rubocop-capybara", require: false
   gem "rubocop-factory_bot", require: false

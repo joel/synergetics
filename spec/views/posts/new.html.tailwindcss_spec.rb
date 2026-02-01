@@ -1,15 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "posts/new" do
-  before do
-    assign(:post, Post.new(
-                    title: "MyString",
-                    body: "MyText"
-                  ))
-  end
+  let(:post) { Post.new(title: "MyString", body: "MyText") }
 
   it "renders new post form" do
-    render
+    render Views::Posts::New.new(post: post)
 
     assert_select "form[action=?][method=?]", posts_path, "post" do
       assert_select "input[name=?]", "post[title]"

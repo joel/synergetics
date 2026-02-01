@@ -2,15 +2,14 @@ require "rails_helper"
 
 RSpec.describe "posts/index" do
   let!(:user) { create(:user) }
+  let!(:posts) { create_list(:post, 2, title: "Title", body: "MyText") }
 
   before do
-    assign(:posts, create_list(:post, 2, title: "Title",
-                                         body: "MyText"))
     controller.define_singleton_method(:current_user) { nil }
   end
 
   it "renders a list of posts" do
-    render
+    render Views::Posts::Index.new(posts: posts)
 
     cell_selector = "div#posts>div.post-card"
     assert_select cell_selector, text: Regexp.new("Title"), count: 2

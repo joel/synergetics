@@ -7,12 +7,8 @@ RSpec.describe "posts/edit" do
 
   let!(:user) { create(:user) }
 
-  before do
-    assign(:post, post)
-  end
-
   it "renders the edit post form" do
-    render
+    render Views::Posts::Edit.new(post: post)
 
     assert_select "form[action=?][method=?]", post_path(post), "post" do
       assert_select "input[name=?]", "post[title]"

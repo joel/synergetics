@@ -9,18 +9,24 @@ class PostsController < ApplicationController
   # GET /posts
   def index
     @posts = Post.includes(:user).all
+    render Views::Posts::Index.new(posts: @posts), layout: true
   end
 
   # GET /posts/1
-  def show; end
+  def show
+    render Views::Posts::Show.new(post: @post), layout: true
+  end
 
   # GET /posts/new
   def new
     @post = current_user.posts.new(title: "A Post", body: "...")
+    render Views::Posts::New.new(post: @post), layout: true
   end
 
   # GET /posts/1/edit
-  def edit; end
+  def edit
+    render Views::Posts::Edit.new(post: @post), layout: true
+  end
 
   # POST /posts
   def create
@@ -29,7 +35,7 @@ class PostsController < ApplicationController
     if @post.save
       redirect_to @post, notice: "Post was successfully created."
     else
-      render :new, status: :unprocessable_content
+      render Views::Posts::New.new(post: @post), status: :unprocessable_content, layout: true
     end
   end
 
@@ -38,7 +44,7 @@ class PostsController < ApplicationController
     if @post.update(post_params)
       redirect_to @post, notice: "Post was successfully updated.", status: :see_other
     else
-      render :edit, status: :unprocessable_content
+      render Views::Posts::Edit.new(post: @post), status: :unprocessable_content, layout: true
     end
   end
 

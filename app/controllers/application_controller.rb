@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
   include ActionPolicy::Controller
 
   authorize :user, through: :current_user
+  layout -> { Views::Layouts::ApplicationLayout }
 
   rescue_from ActionPolicy::Unauthorized do
     head :forbidden
@@ -31,7 +32,7 @@ class ApplicationController < ActionController::Base
     respond_to do |format|
       format.html do
         flash.now[:alert] = message
-        render "shared/unauthorized", status: :unauthorized
+        render Views::Shared::Unauthorized.new, status: :unauthorized, layout: true
       end
       format.any { head :unauthorized }
     end
